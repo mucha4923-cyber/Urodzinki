@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niespodzianka 🎉</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    overflow:hidden;
+}
+h1{color:white;margin-top:40px;font-size:3em;}
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin:20px;}
+.gallery img{
+    width:260px;border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+button{
+    padding:15px 25px;
+    border:none;
+    border-radius:15px;
+    font-size:1.2em;
+    cursor:pointer;
+    margin:20px;
+}
+#surprise{
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin:20px auto;
+    width:60%;
+}
+.balloon{
+    position:fixed;
+    bottom:-100px;
+    width:40px;height:50px;
+    border-radius:50%;
+    animation:float 8s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-110vh);}
+}
+</style>
+</head>
+<body>
+
+<h1>🎂 Wszystkiego najlepszego! 🎉</h1>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="gallery">
+<!-- Jeśli kiedyś dodasz zdjęcia — nazwij je tak -->
+<img src="zdjecie1.jpg">
+<img src="zdjecie2.jpg">
+<img src="zdjecie3.jpg">
+</div>
+
+<button onclick="show()">Kliknij po niespodziankę 🎁</button>
+
+<div id="surprise">
+💛 Dużo szczęścia, uśmiechu i spełnienia marzeń! 💛<br>
+Z najlepszymi życzeniami — od Kacpra i Tobiego
+</div>
+
+<script>
+function show(){
+ document.getElementById("surprise").style.display="block";
+}
+
+// balony
+for(let i=0;i<20;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.style.left=Math.random()*100+"vw";
+  b.style.background="hsl("+Math.random()*360+",70%,60%)";
+  b.style.animationDuration=(6+Math.random()*5)+"s";
+  document.body.appendChild(b);
+}
+</script>
+
+</body>
+</html>
